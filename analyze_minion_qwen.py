@@ -37,16 +37,14 @@ def encode_image(image_path):
     with open(image_path, "rb") as f:
         return base64.b64encode(f.read()).decode('utf-8')
 
+def encode_video(video_path):
+    """将视频编码为base64"""
+    import base64
+    with open(video_path, "rb") as f:
+        return base64.b64encode(f.read()).decode('utf-8')
+
 def analyze_clip(clip_id, video_path, context=""):
     """分析单个视频片段"""
-    # 提取视频第一帧
-    temp_frame = f"temp_{clip_id}.jpg"
-    try:
-        frame_path = extract_frame(video_path, temp_frame)
-        print(f"Extracted frame: {frame_path}")
-    except Exception as e:
-        return f"Error extracting frame: {str(e)}"
-    
     try:
         # 使用OpenAI兼容模式调用千问API
         print("Trying Qwen API (OpenAI compatible)...")
@@ -89,10 +87,10 @@ def analyze_clip(clip_id, video_path, context=""):
 """
         print(f"Prompt built successfully, length: {len(prompt)}")
 
-        # 编码图像
-        print("Encoding image...")
-        base64_image = encode_image(frame_path)
-        print(f"Image encoded successfully, length: {len(base64_image[:100])}...")
+        # 编码视频
+        print("Encoding video...")
+        base64_video = encode_video(video_path)
+        print(f"Video encoded successfully, length: {len(base64_video[:100])}...")
 
         # 使用OpenAI客户端调用API
         print("Building OpenAI client...")
@@ -105,10 +103,15 @@ def analyze_clip(clip_id, video_path, context=""):
         # 发送请求
         print("Sending request...")
         completion = client.chat.completions.create(
-            model=MODEL_NAME,
+            model="qwen-vl-plus",  # 使用视觉模型
             messages=[
-                {'role': 'system', 'content': 'You are a helpful assistant.'},
-                {'role': 'user', 'content': prompt}
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt},
+                        {"type": "video", "video": base64_video}
+                    ]
+                }
             ]
         )
         
@@ -117,18 +120,14 @@ def analyze_clip(clip_id, video_path, context=""):
         print(f"Analysis content: {analysis[:200]}...")
     except Exception as e:
         analysis = f"Error: {str(e)}"
-    finally:
-        # 清理临时文件
-        if os.path.exists(temp_frame):
-            os.remove(temp_frame)
 
     return analysis
 
 def main():
     """主函数"""
     # 分析第一个视频片段
-    clip_id = "minion_003"
-    video_path = "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_00.mp4"
+    clip_id = "minion_008"
+    video_path = "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_008_split_01.mp4"
     
     if not os.path.exists(video_path):
         print(f"Error: Video file not found at {video_path}")
