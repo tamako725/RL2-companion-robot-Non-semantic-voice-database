@@ -6,7 +6,7 @@ import os
 from typing import List, Tuple
 import cv2
 from scenedetect import SceneManager, open_video, ContentDetector
-from moviepy.editor import VideoFileClip
+from moviepy import VideoFileClip
 
 
 class VideoSceneSplitter:
@@ -74,7 +74,7 @@ class VideoSceneSplitter:
 
                 if scene_duration <= max_duration:
                     output_path = os.path.join(output_dir, f"{video_name}_scene_{clip_index:03d}.mp4")
-                    subclip = clip.subclip(start_time, end_time)
+                    subclip = clip.subclipped(start_time, end_time)
                     subclip.write_videofile(output_path, codec='libx264', audio_codec='aac')
                     output_paths.append(output_path)
                     clip_index += 1
@@ -86,7 +86,7 @@ class VideoSceneSplitter:
                         split_start = start_time + i * split_duration
                         split_end = min(start_time + (i + 1) * split_duration, end_time)
                         output_path = os.path.join(output_dir, f"{video_name}_scene_{clip_index:03d}_split_{i:02d}.mp4")
-                        subclip = clip.subclip(split_start, split_end)
+                        subclip = clip.subclipped(split_start, split_end)
                         subclip.write_videofile(output_path, codec='libx264', audio_codec='aac')
                         output_paths.append(output_path)
                     clip_index += 1
@@ -127,7 +127,7 @@ class VideoSceneSplitter:
                     continue
 
                 output_path = os.path.join(output_dir, f"{video_name}_clip_{i:03d}.mp4")
-                subclip = clip.subclip(start_time, end_time)
+                subclip = clip.subclipped(start_time, end_time)
                 subclip.write_videofile(output_path, codec='libx264', audio_codec='aac')
                 output_paths.append(output_path)
 

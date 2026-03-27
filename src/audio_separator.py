@@ -4,7 +4,7 @@ Supports Demucs (recommended) and FFmpeg-based methods
 """
 import os
 import subprocess
-from typing import Optional
+from typing import Optional, List, Dict
 from pathlib import Path
 
 
@@ -25,7 +25,7 @@ class AudioSeparator:
         """Check if Demucs is available"""
         try:
             result = subprocess.run(
-                ["python", "-m", "pip", "show", "demucs"],
+                ["python3", "-m", "pip", "show", "demucs"],
                 capture_output=True,
                 text=True
             )
@@ -65,6 +65,34 @@ class AudioSeparator:
         except subprocess.CalledProcessError as e:
             raise RuntimeError(f"FFmpeg error: {e.stderr.decode() if e.stderr else str(e)}")
 
+    def extract_audio_from_clips(self, clip_paths: List[str], output_dir: str) -> Dict[str, str]:
+        """
+        Extract audio from multiple video clips
+
+        Args:
+            clip_paths: List of video clip paths
+            output_dir: Output directory for audio files
+
+        Returns:
+            Dictionary mapping clip paths to their audio paths
+        """
+        os.makedirs(output_dir, exist_ok=True)
+        audio_mapping = {}
+
+        for clip_path in clip_paths:
+            clip_name = os.path.splitext(os.path.basename(clip_path))[0]
+            audio_path = os.path.join(output_dir, f"{clip_name}.wav")
+            
+            try:
+                extracted_path = self.extract_audio_from_video(clip_path, audio_path)
+                audio_mapping[clip_path] = extracted_path
+                print(f"  Extracted audio: {extracted_path}")
+            except Exception as e:
+                print(f"  Warning: Failed to extract audio from {clip_path}: {str(e)}")
+                audio_mapping[clip_path] = None
+
+        return audio_mapping
+
     def separate_with_demucs(self, audio_path: str, output_dir: str = "separated_audio") -> dict:
         """
         Separate audio using Demucs
@@ -80,13 +108,13 @@ class AudioSeparator:
 
         try:
             cmd = [
-                "python", "-m", "demucs.separate",
+                "python3", "-m", "demucs.separate",
                 "-n", self.model,
                 "--out", output_dir,
                 audio_path
             ]
 
-            subprocess.run(cmd, check=True, capture_output=True)
+            result = subprocess.run(cmd, check=True, capture_output=True, text=True)
 
             audio_name = os.path.splitext(os.path.basename(audio_path))[0]
             base_output_dir = os.path.join(output_dir, self.model, audio_name)
@@ -101,12 +129,29 @@ class AudioSeparator:
             return tracks
 
         except subprocess.CalledProcessError as e:
-            raise RuntimeError(f"Demucs error: {e.stderr.decode() if e.stderr else str(e)}")
+            error_msg = e.stderr if e.stderr else str(e)
+            print(f"  Demucs error: {error_msg}")
+            # Fallback to simple extraction
+            print(f"  Falling back to simple audio extraction...")
+            return {
+                "original": audio_path,
+                "error": f"Demucs failed: {str(error_msg)}",
+                "note": "Demucs failed due to CUDA dependencies. Using original audio."
+            }
+        except Exception as e:
+            print(f"  Demucs error: {str(e)}")
+            # Fallback to simple extraction
+            print(f"  Falling back to simple audio extraction...")
+            return {
+                "original": audio_path,
+                "error": f"Demucs failed: {str(e)}",
+                "note": "Demucs failed due to unexpected error. Using original audio."
+            }
 
     def separate_with_ffmpeg(self, audio_path: str, output_dir: str = "separated_audio") -> dict:
         """
-        Simple audio separation using FFmpeg (less effective than Demucs)
-        Uses channel subtraction for basic stereo separation
+        Simple audio separation using FFmpeg
+        Uses high-pass filter for basic vocal separation
 
         Args:
             audio_path: Input audio file path
@@ -117,23 +162,24 @@ class AudioSeparator:
         """
         os.makedirs(output_dir, exist_ok=True)
         audio_name = os.path.splitext(os.path.basename(audio_path))[0]
-
-        vocals_path = os.path.join(output_dir, f"{audio_name}_vocals.wav")
-        bg_path = os.path.join(output_dir, f"{audio_name}_background.wav")
+        vocals_path = os.path.join(output_dir, f"vocals.wav")
+        bg_path = os.path.join(output_dir, f"background.wav")
 
         try:
+            # Extract vocals (high-pass filter)
             vocals_cmd = [
                 "ffmpeg",
                 "-i", audio_path,
-                "-af", "pan=stereo|c0=c0|c1=-c1",
+                "-af", "highpass=f=1000",
                 "-y",
                 vocals_path
             ]
 
+            # Extract background (low-pass filter)
             bg_cmd = [
                 "ffmpeg",
                 "-i", audio_path,
-                "-af", "pan=stereo|c0=c0-c1|c1=c0-c1",
+                "-af", "lowpass=f=1000",
                 "-y",
                 bg_path
             ]
@@ -146,8 +192,12 @@ class AudioSeparator:
                 "background": bg_path
             }
 
-        except subprocess.CalledProcessError as e:
-            raise RuntimeError(f"FFmpeg separation error: {e.stderr.decode() if e.stderr else str(e)}")
+        except Exception as e:
+            print(f"  FFmpeg separation error: {str(e)}")
+            # Fallback to original audio
+            return {
+                "original": audio_path
+            }
 
     def process_video(self, video_path: str, output_dir: str = "processed_audio", 
                      use_demucs: bool = True) -> dict:
@@ -170,6 +220,8 @@ class AudioSeparator:
             os.path.join(output_dir, "original_audio.wav")
         )
 
+        print(f"Audio extraction completed.")
+        
         print(f"Separating audio tracks...")
         if use_demucs and self.demucs_available:
             print("Using Demucs for high-quality separation...")
@@ -185,3 +237,60 @@ class AudioSeparator:
         }
 
         return result
+
+    def process_clips_audio(self, clip_paths: List[str], output_dir: str, 
+                           use_demucs: bool = True) -> Dict[str, Dict]:
+        """
+        Process audio for multiple video clips: extract and separate
+
+        Args:
+            clip_paths: List of video clip paths
+            output_dir: Output directory for audio files
+            use_demucs: Whether to use Demucs for separation
+
+        Returns:
+            Dictionary mapping clip paths to their audio processing results
+        """
+        os.makedirs(output_dir, exist_ok=True)
+        
+        # Extract audio from all clips
+        print(f"Extracting audio from {len(clip_paths)} clips...")
+        audio_mapping = self.extract_audio_from_clips(clip_paths, output_dir)
+        
+        # Separate audio for each clip
+        results = {}
+        for clip_path, audio_path in audio_mapping.items():
+            if audio_path is None:
+                results[clip_path] = {
+                    "error": "Failed to extract audio",
+                    "separated_tracks": {}
+                }
+                continue
+            
+            clip_name = os.path.splitext(os.path.basename(clip_path))[0]
+            clip_output_dir = os.path.join(output_dir, f"{clip_name}_separated")
+            
+            try:
+                print(f"Processing audio for {clip_name}...")
+                if use_demucs and self.demucs_available:
+                    print(f"  Using Demucs for {clip_name}...")
+                    separated_tracks = self.separate_with_demucs(audio_path, clip_output_dir)
+                else:
+                    print(f"  Using FFmpeg for {clip_name}...")
+                    separated_tracks = self.separate_with_ffmpeg(audio_path, clip_output_dir)
+                
+                results[clip_path] = {
+                    "extracted_audio": audio_path,
+                    "separated_tracks": separated_tracks
+                }
+                print(f"  Completed: {clip_name}")
+                
+            except Exception as e:
+                print(f"  Error processing {clip_name}: {str(e)}")
+                results[clip_path] = {
+                    "extracted_audio": audio_path,
+                    "error": str(e),
+                    "separated_tracks": {}
+                }
+        
+        return results

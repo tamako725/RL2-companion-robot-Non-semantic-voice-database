@@ -95,20 +95,37 @@ def main():
             print(f"  Created {len(clips)} clips")
         
         if args.separate_audio:
-            print("\n[Step 2] Separating audio...")
+            print("\n[Step 2] Processing audio for clips...")
             separator = AudioSeparator(model=args.audio_model)
             audio_dir = os.path.join(base_output, "audio")
             
-            result = separator.process_video(
-                args.video, audio_dir,
-                use_demucs=not args.use_ffmpeg_audio
-            )
-            
-            manifest["steps"]["audio_separation"] = {
-                "model": args.audio_model if not args.use_ffmpeg_audio else "ffmpeg"
-            }
-            manifest["outputs"]["audio"] = result
-            print("  Audio separation complete")
+            # Process audio for each clip
+            if args.split_mode != "none" and 'clips' in locals():
+                print(f"  Extracting and separating audio for {len(clips)} clips...")
+                audio_results = separator.process_clips_audio(
+                    clips, audio_dir,
+                    use_demucs=not args.use_ffmpeg_audio
+                )
+                
+                manifest["steps"]["audio_separation"] = {
+                    "model": args.audio_model if not args.use_ffmpeg_audio else "ffmpeg",
+                    "num_clips_processed": len(audio_results)
+                }
+                manifest["outputs"]["audio"] = audio_results
+                print(f"  Audio processing complete for {len(audio_results)} clips")
+            else:
+                # Fallback: process original video audio
+                print("  Processing original video audio...")
+                result = separator.process_video(
+                    args.video, audio_dir,
+                    use_demucs=not args.use_ffmpeg_audio
+                )
+                
+                manifest["steps"]["audio_separation"] = {
+                    "model": args.audio_model if not args.use_ffmpeg_audio else "ffmpeg"
+                }
+                manifest["outputs"]["audio"] = result
+                print("  Audio separation complete")
         
         if args.extract_frames:
             print("\n[Step 3] Extracting frames...")

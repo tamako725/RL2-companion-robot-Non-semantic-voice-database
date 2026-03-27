@@ -1,0 +1,280 @@
+{
+  "input_video": "test_video/minions.mp4",
+  "timestamp": "20260327_105317",
+  "steps": {
+    "video_splitting": {
+      "mode": "scene",
+      "num_clips": 28
+    },
+    "audio_separation": {
+      "model": "ffmpeg",
+      "num_clips_processed": 28
+    },
+    "frame_extraction": {
+      "num_frames": 30,
+      "interval": 1.0
+    }
+  },
+  "outputs": {
+    "video_clips": [
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_000_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_000_split_01.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_000_split_02.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_001.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_002_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_002_split_01.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_01.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_02.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_03.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_004.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_005.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_006.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_007.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_008_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_008_split_01.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_008_split_02.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_009_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_009_split_01.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_010_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_010_split_01.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_011.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_012_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_012_split_01.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_013.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_014.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_015_split_00.mp4",
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_015_split_01.mp4"
+    ],
+    "audio": {
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_000_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_000_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_01_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_000_split_02.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_02.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_02_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_000_split_02_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_001.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_001.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_001_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_001_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_002_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_002_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_002_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_002_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_002_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_002_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_002_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_002_split_01_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_01_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_02.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_02.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_02_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_02_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_003_split_03.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_03.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_03_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_003_split_03_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_004.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_004.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_004_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_004_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_005.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_005.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_005_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_005_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_006.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_006.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_006_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_006_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_007.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_007.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_007_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_007_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_008_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_008_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_01_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_008_split_02.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_02.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_02_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_008_split_02_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_009_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_009_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_009_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_009_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_009_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_009_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_009_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_009_split_01_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_010_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_010_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_010_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_010_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_010_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_010_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_010_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_010_split_01_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_011.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_011.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_011_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_011_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_012_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_012_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_012_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_012_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_012_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_012_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_012_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_012_split_01_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_013.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_013.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_013_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_013_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_014.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_014.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_014_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_014_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_015_split_00.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_015_split_00.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_015_split_00_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_015_split_00_separated/background.wav"
+        }
+      },
+      "preprocessing_output_v6/minions_20260327_105317/video_clips/minions_scene_015_split_01.mp4": {
+        "extracted_audio": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_015_split_01.wav",
+        "separated_tracks": {
+          "vocals": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_015_split_01_separated/vocals.wav",
+          "background": "preprocessing_output_v6/minions_20260327_105317/audio/minions_scene_015_split_01_separated/background.wav"
+        }
+      }
+    },
+    "frames": [
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_001.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_002.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_003.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_004.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_005.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_006.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_007.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_008.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_009.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_010.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_011.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_012.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_013.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_014.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_015.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_016.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_017.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_018.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_019.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_020.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_021.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_022.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_023.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_024.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_025.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_026.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_027.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_028.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_029.jpg",
+      "preprocessing_output_v6/minions_20260327_105317/frames/frame_030.jpg"
+    ]
+  }
+}
