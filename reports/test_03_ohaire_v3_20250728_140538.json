@@ -1,0 +1,164 @@
+{
+  "video_info": {
+    "video_path": "test_video/test_03.mp4",
+    "video_duration": "00:10",
+    "analysis_time": "2025-07-28 14:05:38"
+  },
+  "coding_summary": {
+    "total_behaviors_present": 8,
+    "primary_behavior_categories": [
+      "emotional_displays",
+      "animal_object_behaviors"
+    ],
+    "coding_system": "OHAIRE-V3"
+  },
+  "behavior_coding": {
+    "emotional_displays": {
+      "facial_expression": {
+        "smile": 1,
+        "laugh": 0,
+        "negative_frown_cry": 0,
+        "neutral_none": 0
+      },
+      "verbal_expression": {
+        "positive": 1,
+        "negative": 0,
+        "none": 0
+      }
+    },
+    "animal_object_behaviors": {
+      "animal_object_interaction": {
+        "talk_animal": 1,
+        "gesture_animal": 1,
+        "look_animal": 1,
+        "touch_animal": 1,
+        "touch_object": 0,
+        "affection_animal": 1,
+        "prosocial_animal": 1
+      }
+    },
+    "interfering_behaviors": {
+      "aggressive_behaviors": {
+        "aggression_peer": 0,
+        "aggression_person": 0,
+        "aggression_animal": 0,
+        "aggression_object": 0,
+        "aggression_self": 0
+      },
+      "behavioral_dysregulation": {
+        "disruption": 0,
+        "overactivity": 0
+      },
+      "avoidance_self_focused_behaviors": {
+        "self_focused_behavior_leaving": 0
+      },
+      "emotional_sensory_issues": {
+        "isolation_anxiety_sensory_issues": 0
+      },
+      "other": {
+        "other_problem_behaviors": 0
+      }
+    }
+  },
+  "frame_by_frame_notes": [],
+  "token_usage": {
+    "input_tokens": 3005,
+    "output_tokens": 894,
+    "image_tokens": 1870,
+    "total_tokens": 5769,
+    "cumulative_stats": {
+      "total_input_tokens": 3005,
+      "total_output_tokens": 894,
+      "total_image_tokens": 1870,
+      "api_calls": 1
+    },
+    "cost_estimation": {
+      "input_cost_usd": 0.009,
+      "output_cost_usd": 0.008,
+      "image_cost_usd": 0.0056,
+      "total_cost_usd": 0.0227,
+      "note": "Estimation only. Actual pricing may vary by API provider."
+    }
+  },
+  "raw_vlm_output": {
+    "video_description": {
+      "setting": "The video is set in a well-lit indoor environment, likely a bedroom or living space. The room contains a bed with white bedding, a small table with various items (possibly makeup or personal care products), and some household appliances like a washing machine. There are also pet-related items visible, such as a litter box and pet food containers.",
+      "human_subjects": "There is one human subject, a woman wearing a light-colored outfit and glasses. She appears to be interacting with a cat. Her actions suggest she is engaging affectionately with the animal.",
+      "hand_objects_tools": "The woman does not appear to be holding any specific objects in her hands during the interaction with the cat. However, there are various items on the small table nearby, which could be used for personal care or other purposes.",
+      "animals_present": "Two cats are present in the scene. One cat is actively interacting with the woman, while the other cat is seen in the background near the washing machine. The cat interacting with the woman appears calm and receptive to her affection.",
+      "physical_contact_analysis": "The woman engages in physical contact with the cat by picking it up, holding it close, and placing it on the bed. The nature of the contact is gentle and affectionate, indicating a bond between the human and the animal.",
+      "visual_attention_patterns": "The woman's visual attention is focused on the cat she is interacting with. She maintains eye contact and seems fully engaged in the interaction, showing sustained visual focus on the animal.",
+      "main_activities": "The primary activity in the video is the woman interacting with the cat. She picks up the cat, holds it, and then places it on the bed. Throughout this interaction, she appears to be displaying affection towards the cat.",
+      "notable_events": "A notable event is when the woman lifts the cat and brings it closer to her face, possibly nuzzling or kissing it, which demonstrates a high level of affection. The cat remains calm and cooperative during this interaction.",
+      "overall_context": "The overall context of the interaction suggests a moment of bonding and affection between the woman and her pet cat. The setting is a comfortable home environment, and the woman's actions indicate a positive and caring relationship with the animal."
+    },
+    "behavior_coding": {
+      "emotional_displays": {
+        "facial_expression": {
+          "smile": 1,
+          "laugh": 0,
+          "negative_frown_cry": 0,
+          "neutral_none": 0
+        },
+        "verbal_expression": {
+          "positive": 1,
+          "negative": 0,
+          "none": 0
+        }
+      },
+      "animal_object_behaviors": {
+        "animal_object_interaction": {
+          "talk_animal": 1,
+          "gesture_animal": 1,
+          "look_animal": 1,
+          "touch_animal": 1,
+          "touch_object": 0,
+          "affection_animal": 1,
+          "prosocial_animal": 1
+        }
+      },
+      "interfering_behaviors": {
+        "aggressive_behaviors": {
+          "aggression_peer": 0,
+          "aggression_person": 0,
+          "aggression_animal": 0,
+          "aggression_object": 0,
+          "aggression_self": 0
+        },
+        "behavioral_dysregulation": {
+          "disruption": 0,
+          "overactivity": 0
+        },
+        "avoidance_self_focused_behaviors": {
+          "self_focused_behavior_leaving": 0
+        },
+        "emotional_sensory_issues": {
+          "isolation_anxiety_sensory_issues": 0
+        },
+        "other": {
+          "other_problem_behaviors": 0
+        }
+      }
+    },
+    "frame_by_frame_notes": [],
+    "token_usage": {
+      "input_tokens": 3005,
+      "output_tokens": 894,
+      "image_tokens": 1870,
+      "total_tokens": 5769,
+      "cumulative_stats": {
+        "total_input_tokens": 3005,
+        "total_output_tokens": 894,
+        "total_image_tokens": 1870,
+        "api_calls": 1
+      },
+      "cost_estimation": {
+        "input_cost_usd": 0.009,
+        "output_cost_usd": 0.008,
+        "image_cost_usd": 0.0056,
+        "total_cost_usd": 0.0227,
+        "note": "Estimation only. Actual pricing may vary by API provider."
+      }
+    }
+  }
+}

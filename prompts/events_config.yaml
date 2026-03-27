@@ -1,0 +1,109 @@
+# OHAIRE-V3 Human Behavior Coding Configuration
+
+behavioral_categories:
+  emotional_displays:
+    description: "Facial and verbal emotional expressions"
+    subcategories:
+      facial_expression:
+        - name: "smile"
+          description: "Upward curvature of mouth indicating positive emotion"
+          keywords: ["smile", "smiling", "happy", "pleased"]
+        - name: "laugh"
+          description: "Audible laughter or visible laughing expression"
+          keywords: ["laugh", "laughing", "giggle", "chuckle"]
+        - name: "negative_frown_cry"
+          description: "Negative facial expressions including frowning or crying"
+          keywords: ["frown", "cry", "sad", "upset", "tears", "distressed"]
+        - name: "neutral_none"
+          description: "Neutral facial expression with no clear emotional display"
+          keywords: ["neutral", "blank", "expressionless", "no emotion"]
+      verbal_expression:
+        - name: "positive"
+          description: "Positive verbal emotional expressions"
+          keywords: ["excited", "happy", "good", "yes", "positive tone"]
+        - name: "negative"
+          description: "Negative verbal emotional expressions"
+          keywords: ["upset", "angry", "no", "bad", "negative tone"]
+        - name: "none"
+          description: "No verbal expressions or emotionally neutral speech"
+          keywords: ["silent", "quiet", "neutral speech", "no talking"]
+
+  animal_object_behaviors:
+    description: "Behaviors directed toward animals or control objects"
+    subcategories:
+      animal_object_interaction:
+        - name: "talk_animal"
+          description: "Verbal communication directed toward animal"
+          keywords: ["talking to animal", "calling animal", "speaking to pet"]
+        - name: "talk_object"
+          description: "Verbal communication directed toward object"
+          keywords: ["talking to toy", "speaking to object"]
+        - name: "gesture_animal"
+          description: "Hand gestures directed toward animal"
+          keywords: ["pointing at animal", "gesturing to animal"]
+        - name: "gesture_object"
+          description: "Hand gestures directed toward object"
+          keywords: ["pointing at object", "gesturing toward toy"]
+        - name: "look_animal"
+          description: "Gaze directed toward animal"
+          keywords: ["looking at animal", "watching animal", "observing pet"]
+        - name: "look_object"
+          description: "Gaze directed toward object"
+          keywords: ["looking at object", "watching toy", "observing item"]
+        - name: "touch_animal"
+          description: "Physical contact with animal"
+          keywords: ["touching animal", "petting", "stroking", "handling"]
+        - name: "touch_object"
+          description: "Physical contact with object"
+          keywords: ["touching object", "handling toy", "manipulating"]
+        - name: "affection_animal"
+          description: "Affectionate behavior toward animal"
+          keywords: ["hugging animal", "gentle touching", "loving pet"]
+        - name: "affection_object"
+          description: "Affectionate behavior toward object"
+          keywords: ["cuddling toy", "gentle with object"]
+        - name: "prosocial_animal"
+          description: "Caring or helping behavior toward animal"
+          keywords: ["caring for animal", "helping animal", "gentle care"]
+        - name: "prosocial_object"
+          description: "Careful or appropriate use of object"
+          keywords: ["careful handling", "appropriate use", "sharing object"]
+
+  interfering_behaviors:
+    description: "Problematic or disruptive behaviors"
+    subcategories:
+      aggressive_behaviors:
+        - name: "aggression_peer"
+          description: "Aggressive behavior directed toward peer"
+          keywords: ["hitting peer", "pushing", "fighting", "aggressive"]
+        - name: "aggression_adult"
+          description: "Aggressive behavior directed toward adult"
+          keywords: ["hitting adult", "defiant", "aggressive toward adult"]
+        - name: "aggression_animal"
+          description: "Aggressive behavior directed toward animal"
+          keywords: ["hitting animal", "rough handling", "aggressive pet"]
+        - name: "aggression_object"
+          description: "Aggressive behavior directed toward object"
+          keywords: ["throwing object", "breaking", "rough handling"]
+        - name: "aggression_self"
+          description: "Self-directed aggressive behavior"
+          keywords: ["self-harm", "hitting self", "self-injury"]
+      behavioral_dysregulation:
+        - name: "disruption"
+          description: "Disruptive behavior interfering with activities"
+          keywords: ["disruptive", "interrupting", "interfering"]
+        - name: "overactivity"
+          description: "Excessive motor activity or hyperactivity"
+          keywords: ["hyperactive", "excessive movement", "overactive"]
+      avoidance_self_focused:
+        - name: "self_focused_leaving"
+          description: "Self-focused behavior or leaving the scene"
+          keywords: ["withdrawing", "leaving", "avoiding", "self-focused"]
+      emotional_sensory:
+        - name: "isolation_anxiety_sensory"
+          description: "Isolation, anxiety, or sensory issues"
+          keywords: ["isolated", "anxious", "sensory sensitivity", "overwhelmed"]
+      other:
+        - name: "other_problem_behaviors"
+          description: "Other problematic behaviors not categorized above"
+          keywords: ["other problems", "unusual behavior", "concerning"]
