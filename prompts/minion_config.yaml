@@ -1,0 +1,94 @@
+# Minion Video Behavior Coding Configuration
+
+behavioral_categories:
+  emotional_displays:
+    description: "情绪表达"
+    subcategories:
+      emotion:
+        - name: "amusement"
+          description: "娱乐/开心"
+          keywords: ["amusement", "funny", "happy", "entertained", "laugh"]
+        - name: "awkwardness"
+          description: "尴尬"
+          keywords: ["awkward", "embarrassed", "uncomfortable"]
+        - name: "excitement"
+          description: "兴奋"
+          keywords: ["excited", "thrilled", "energetic"]
+        - name: "fear"
+          description: "恐惧"
+          keywords: ["fear", "scared", "afraid", "terrified"]
+        - name: "joy"
+          description: "喜悦"
+          keywords: ["joy", "joyful", "delighted"]
+        - name: "surprise"
+          description: "惊奇"
+          keywords: ["surprise", "shocked", "amazed"]
+        - name: "distress"
+          description: "痛苦/困扰"
+          keywords: ["distress", "upset", "troubled"]
+        - name: "confusion"
+          description: "困惑"
+          keywords: ["confused", "puzzled", "uncertain"]
+
+  action_behaviors:
+    description: "动作行为"
+    subcategories:
+      physical_action:
+        - name: "shrug"
+          description: "耸肩"
+          keywords: ["shrug", "shoulder", "shrugging"]
+        - name: "head_tilt"
+          description: "歪头"
+          keywords: ["tilt", "head", "leaning"]
+        - name: "cower"
+          description: "缩身"
+          keywords: ["cower", "shrink", "crouch"]
+        - name: "jump"
+          description: "跳跃"
+          keywords: ["jump", "leap", "hop"]
+        - name: "run"
+          description: "奔跑"
+          keywords: ["run", "sprint", "dash"]
+        - name: "dance"
+          description: "跳舞"
+          keywords: ["dance", "dancing", "groove"]
+
+  intent_behaviors:
+    description: "心理防御机制"
+    subcategories:
+      defense_mechanism:
+        - name: "denial"
+          description: "否定"
+          keywords: ["denial", "refuse", "reject"]
+        - name: "regression"
+          description: "退行"
+          keywords: ["regression", "childish", "immature"]
+        - name: "displacement"
+          description: "情感转移"
+          keywords: ["displacement", "redirect", "transfer"]
+        - name: "projection"
+          description: "投射"
+          keywords: ["projection", "attribute", "blame"]
+        - name: "rationalization"
+          description: "合理化"
+          keywords: ["rationalization", "justify", "excuse"]
+
+  audio_features:
+    description: "声音表现"
+    subcategories:
+      vocal_quality:
+        - name: "rough"
+          description: "粗糙"
+          keywords: ["rough", "harsh", "grating"]
+        - name: "clear"
+          description: "清脆"
+          keywords: ["clear", "crisp", "bright"]
+        - name: "nasal"
+          description: "鼻音"
+          keywords: ["nasal", "nose", "twang"]
+        - name: "scream"
+          description: "尖叫"
+          keywords: ["scream", "shriek", "yell"]
+        - name: "laugh"
+          description: "笑声"
+          keywords: ["laugh", "giggle", "chuckle"]
