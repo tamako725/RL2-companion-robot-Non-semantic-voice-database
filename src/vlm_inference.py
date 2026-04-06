@@ -299,23 +299,80 @@ class VLLMInference(VLMInferenceBase):
         return QwenAPIInference._parse_response(self, response_text)
 
 class VLMInferenceManager:
-    """VLM Inference Manager"""
+    """VLM Inference Manager with model fallback support"""
 
     def __init__(self, inference_config):
         self.config = inference_config
-        self.inference_engine = self._create_inference_engine()
+        self.inference_engines = self._create_inference_engines()
+        self.current_engine_index = 0
 
-    def _create_inference_engine(self) -> VLMInferenceBase:
-        """Instantiate inference engine based on config"""
+    def _create_inference_engines(self) -> List[VLMInferenceBase]:
+        """Instantiate multiple inference engines based on config"""
+        engines = []
+        
         if self.config.mode == "qwen_api":
-            if not self.config.qwen_api_key:
+            # Get API key(s)
+            api_keys = []
+            if hasattr(self.config, 'qwen_api_keys') and self.config.qwen_api_keys:
+                api_keys = self.config.qwen_api_keys
+            elif self.config.qwen_api_key:
+                api_keys = [self.config.qwen_api_key]
+            else:
                 raise ValueError("Qwen API key is required")
-            return QwenAPIInference(self.config.qwen_api_key, self.config.qwen_model)
+            
+            # Get models(s)
+            models = []
+            if hasattr(self.config, 'qwen_models') and self.config.qwen_models:
+                models = self.config.qwen_models
+            else:
+                models = [self.config.qwen_model]
+            
+            # Create engines for each combination
+            for api_key in api_keys:
+                for model in models:
+                    engines.append(QwenAPIInference(api_key, model))
         elif self.config.mode == "vllm":
-            return VLLMInference(self.config.vllm_base_url, self.config.vllm_model)
+            engines.append(VLLMInference(self.config.vllm_base_url, self.config.vllm_model))
         else:
             raise ValueError(f"Unsupported inference mode: {self.config.mode}")
+        
+        return engines
 
     def infer(self, system_prompt: str, user_prompt: str, images: List[str]) -> Dict[str, Any]:
-        """Run inference using selected engine"""
-        return self.inference_engine.infer(system_prompt, user_prompt, images)
+        """Run inference with automatic model fallback"""
+        for i in range(len(self.inference_engines)):
+            engine = self.inference_engines[self.current_engine_index]
+            try:
+                result = engine.infer(system_prompt, user_prompt, images)
+                if "error" not in result or not result["error"]:
+                    return result
+                else:
+                    # Check if error is quota-related
+                    error_msg = str(result["error"])
+                    if any(keyword in error_msg for keyword in ["quota", "limit", "rate", "exceed"]):
+                        print(f"Model {self.current_engine_index} reached quota limit, switching to next model...")
+                        self.current_engine_index = (self.current_engine_index + 1) % len(self.inference_engines)
+                    else:
+                        # Other error, return it
+                        return result
+            except Exception as e:
+                print(f"Error with model {self.current_engine_index}: {str(e)}")
+                self.current_engine_index = (self.current_engine_index + 1) % len(self.inference_engines)
+        
+        # All models failed
+        return {
+            "error": "All models failed to respond",
+            "behavior_coding": {},
+            "frame_by_frame_notes": [],
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "image_tokens": 0,
+                "total_tokens": 0
+            }
+        }
+
+    @property
+    def inference_engine(self):
+        """Return current inference engine"""
+        return self.inference_engines[self.current_engine_index]

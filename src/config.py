@@ -1,13 +1,24 @@
 """
-Configuration Management Module - OHAIRE-V3 Behavior Coding System
+Configuration Management Module - Supports OHAIRE-V3 and Minion Analysis
 """
 import os
 import yaml
 from dataclasses import dataclass
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from dotenv import load_dotenv
 
 load_dotenv()
+
+CONFIG_TYPES = {
+    'ohaire': {
+        'config_file': 'events_config.yaml',
+        'template_file': 'prompt_template.yaml'
+    },
+    'minion': {
+        'config_file': 'minion_config.yaml',
+        'template_file': 'minion_template.yaml'
+    }
+}
 
 @dataclass
 class BehaviorItem:
@@ -30,22 +41,32 @@ class BehaviorCategory:
 class InferenceConfig:
     mode: str  # 'qwen_api' or 'vllm'
     qwen_api_key: str
+    qwen_api_keys: List[str]
     qwen_model: str
+    qwen_models: List[str]
     vllm_base_url: str
     vllm_model: str
     max_frames_per_video: int
     frame_interval: float
 
 class ConfigManager:
-    def __init__(self, config_dir: str = "prompts"):
+    def __init__(self, config_dir: str = "prompts", config_type: str = "ohaire"):
         self.config_dir = config_dir
+        self.config_type = config_type
+        self._init_config_files()
         self.behavioral_categories = self._load_behavioral_config()
         self.prompt_template = self._load_prompt_template()
         self.inference_config = self._load_inference_config()
     
+    def _init_config_files(self):
+        """Initialize config file paths based on config type"""
+        if self.config_type not in CONFIG_TYPES:
+            self.config_type = 'ohaire'
+        self.config_files = CONFIG_TYPES[self.config_type]
+    
     def _load_behavioral_config(self) -> Dict[str, BehaviorCategory]:
-        """Load OHAIRE-V3 behavior configuration"""
-        config_path = os.path.join(self.config_dir, "events_config.yaml")
+        """Load behavior configuration based on config type"""
+        config_path = os.path.join(self.config_dir, self.config_files['config_file'])
         with open(config_path, 'r', encoding='utf-8') as f:
             config = yaml.safe_load(f)
         
@@ -71,17 +92,37 @@ class ConfigManager:
         return categories
     
     def _load_prompt_template(self) -> Dict[str, str]:
-        """Load prompt template"""
-        config_path = os.path.join(self.config_dir, "prompt_template.yaml")
+        """Load prompt template based on config type"""
+        config_path = os.path.join(self.config_dir, self.config_files['template_file'])
         with open(config_path, 'r', encoding='utf-8') as f:
             return yaml.safe_load(f)
     
     def _load_inference_config(self) -> InferenceConfig:
         """Load inference configuration"""
+        qwen_api_key = os.getenv('QWEN_API_KEY', '') or os.getenv('DASHSCOPE_API_KEY', '')
+        
+        # Load multiple API keys (comma-separated)
+        qwen_api_keys = []
+        api_keys_str = os.getenv('QWEN_API_KEYS', '')
+        if api_keys_str:
+            qwen_api_keys = [key.strip() for key in api_keys_str.split(',') if key.strip()]
+        elif qwen_api_key:
+            qwen_api_keys = [qwen_api_key]
+        
+        # Load multiple models (comma-separated)
+        qwen_models = []
+        models_str = os.getenv('QWEN_MODELS', '')
+        if models_str:
+            qwen_models = [model.strip() for model in models_str.split(',') if model.strip()]
+        else:
+            qwen_models = [os.getenv('QWEN_MODEL', 'qwen-vl-max')]
+        
         return InferenceConfig(
             mode=os.getenv('INFERENCE_MODE', 'qwen_api'),
-            qwen_api_key=os.getenv('QWEN_API_KEY', ''),
+            qwen_api_key=qwen_api_key,
+            qwen_api_keys=qwen_api_keys,
             qwen_model=os.getenv('QWEN_MODEL', 'qwen-vl-max'),
+            qwen_models=qwen_models,
             vllm_base_url=os.getenv('VLLM_BASE_URL', 'http://localhost:8000/v1'),
             vllm_model=os.getenv('VLLM_MODEL', 'qwen/Qwen2-VL-7B-Instruct'),
             max_frames_per_video=int(os.getenv('MAX_FRAMES_PER_VIDEO', '30')),
